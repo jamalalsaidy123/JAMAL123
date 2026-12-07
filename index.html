@@ -6,86 +6,397 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>منصة الصعيدي التعليمية</title>
 <style>
+:root{
+--main:#079eaa;
+--deep:#087985;
+--light:#e5fbfa;
+--blue:#168bd0;
+--gold:#e6b94f;
+--dark:#173b48;
+--muted:#71868d;
+--white:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#f5faf7;color:#193b2c}
-header{background:#087d50;color:white;padding:22px 6%}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin:5px}
-.hero{text-align:center;padding:55px 15px;background:linear-gradient(140deg,#e5f7ed,#f7fffa)}
-.hero h1{font-size:34px;color:#087d50}
-.hero p{line-height:2;font-size:17px}
-.search{max-width:550px;margin:25px auto;display:flex;background:white;padding:6px;border-radius:12px}
-.search input{flex:1;min-width:0;border:0;padding:12px;font-size:16px;outline:none}
-button{background:#087d50;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer}
-main{padding:25px 6%}
-h2{color:#087d50}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 14px #1232}
-.card h3{margin-bottom:8px}
-.card p{line-height:1.8;color:#60766a}
-.icon{font-size:32px}
-.tag{color:#087d50;background:#e4f5eb;padding:7px 12px;border-radius:20px;font-size:13px}
-section{margin-bottom:40px}
-footer{background:#075b3d;color:white;text-align:center;padding:25px;line-height:2}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f4fbfc;
+color:var(--dark);
+}
+header{
+background:white;
+padding:15px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+box-shadow:0 2px 12px #0000000b;
+position:sticky;
+top:0;
+z-index:10;
+}
+.logo{
+font-size:20px;
+font-weight:bold;
+color:var(--deep);
+}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{
+text-decoration:none;
+color:var(--dark);
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+}
+nav a:hover{color:var(--main)}
+.btn{
+border:0;
+border-radius:25px;
+padding:11px 20px;
+background:var(--main);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+.hero{
+margin:22px auto;
+width:92%;
+border-radius:25px;
+padding:40px 7%;
+background:linear-gradient(120deg,#087985,#08b9b2,#39c9d0);
+color:white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+min-height:250px;
+}
+.hero h1{font-size:30px;line-height:1.6;margin:0 0 10px}
+.hero p{line-height:2;font-size:15px}
+.hero .btn{background:white;color:var(--deep)}
+.hero-icon{font-size:85px;opacity:.9}
+.search{
+width:90%;
+max-width:650px;
+margin:25px auto;
+display:flex;
+gap:8px;
+}
+.search input{
+flex:1;
+min-width:0;
+border:1px solid #d5e9eb;
+border-radius:25px;
+padding:14px;
+font-size:15px;
+outline-color:var(--main);
+}
+section{padding:25px 5%}
+.section-title{
+font-size:22px;
+color:var(--deep);
+margin-bottom:20px;
+}
+.categories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:13px;
+}
+.category{
+background:white;
+border-radius:17px;
+padding:20px 10px;
+text-align:center;
+box-shadow:0 4px 15px #123b480b;
+cursor:pointer;
+border:1px solid #edf5f5;
+}
+.category:hover{border-color:var(--main);transform:translateY(-3px)}
+.category .emoji{font-size:30px}
+.category h3{font-size:14px;margin:10px 0 0}
+.courses{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+.course{
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 4px 18px #123b480d;
+}
+.course-top{
+height:115px;
+background:linear-gradient(135deg,#0b9da9,#47d0ce);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:48px;
+}
+.course:nth-child(2) .course-top{background:linear-gradient(135deg,#168bd0,#65b9eb)}
+.course:nth-child(3) .course-top{background:linear-gradient(135deg,#168b91,#7ad7bd)}
+.course:nth-child(4) .course-top{background:linear-gradient(135deg,#5479c6,#8bb5ed)}
+.course-content{padding:16px}
+.course-content h3{font-size:16px}
+.course-content p{font-size:13px;color:var(--muted);line-height:1.8}
+.free{color:#079e82;font-weight:bold;font-size:13px}
+.course button{width:100%;margin-top:10px}
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:15px;
+}
+.info{
+background:white;
+padding:22px;
+border-radius:18px;
+border:1px solid #e6f2f3;
+}
+.info h3{color:var(--deep)}
+.info p{color:var(--muted);font-size:14px;line-height:1.9}
+.panel{
+background:linear-gradient(120deg,#e1fafa,#f0faff);
+border-radius:20px;
+padding:25px;
+margin:20px 0;
+}
+footer{
+background:#123f4b;
+color:white;
+text-align:center;
+padding:30px 15px;
+line-height:2;
+margin-top:30px;
+}
+footer strong{color:#66ded8}
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#102e37aa;
+z-index:30;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+.modal-box{
+background:white;
+border-radius:20px;
+padding:25px;
+width:100%;
+max-width:400px;
+}
+.modal-box input{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #dce9eb;
+border-radius:10px;
+}
+.modal-box button{margin-top:10px}
+.close{float:left;cursor:pointer;font-size:22px}
+.hidden{display:none!important}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center;gap:12px}
+.hero{padding:28px 22px;min-height:210px}
+.hero h1{font-size:23px}
+.hero-icon{font-size:55px}
+}
 </style>
 </head>
 <body>
 
 <header>
+<div class="logo">منصة <span>الصعيدي</span> التعليمية</div>
 <nav>
-<div class="logo">📚 منصة الصعيدي التعليمية</div>
-<div>
-<a href="#home">الرئيسية</a>
-<a href="#categories">التخصصات</a>
-<a href="#courses">الدورات</a>
-</div>
+<a onclick="go('home')">الرئيسية</a>
+<a onclick="go('learning')">التعلم</a>
+<a onclick="go('career')">المسار المهني</a>
+<a onclick="go('account')">حساب الطالب</a>
 </nav>
+<button class="btn" onclick="openModal()">دخول / تسجيل</button>
 </header>
 
-<div class="hero" id="home">
-<span class="tag">التعليم المجاني للجميع</span>
-<h1>ابدأ رحلة تعلّمك من هنا</h1>
-<p>اكتشف مهارات جديدة، وطوّر قدراتك، واصنع مستقبلك بالعلم والمعرفة.</p>
-<div class="search">
-<input id="search" placeholder="ابحث عن دورة تعليمية...">
-<button onclick="findCourse()">بحث</button>
+<main id="home">
+<div class="hero">
+<div>
+<h1>تعلم اليوم... واصنع مستقبلك غداً</h1>
+<p>بوابتك إلى المعرفة والتطوير والنجاح<br>
+تعليم متاح للجميع دون رسوم أو اشتراكات.</p>
+<button class="btn" onclick="go('learning')">اكتشف الدورات</button>
 </div>
+<div class="hero-icon">🎓</div>
 </div>
 
-<main>
-<section id="categories">
-<h2>استكشف التخصصات</h2>
-<div class="grid">
-<div class="card"><div class="icon">💻</div><h3>الحاسوب والتقنية</h3><p>تعلم الحاسوب والبرمجة والتقنيات الحديثة.</p></div>
-<div class="card"><div class="icon">🌍</div><h3>اللغات</h3><p>تعلم اللغات ومهارات التواصل.</p></div>
-<div class="card"><div class="icon">📊</div><h3>الإدارة والأعمال</h3><p>اكتسب مهارات الإدارة والتخطيط.</p></div>
-<div class="card"><div class="icon">🎨</div><h3>التصميم والإبداع</h3><p>تعلم التصميم وصناعة المحتوى.</p></div>
+<div class="search">
+<input id="searchInput" placeholder="ابحث عن دورة أو مجال تعليمي...">
+<button class="btn" onclick="searchCourses()">بحث</button>
+</div>
+
+<section>
+<h2 class="section-title">استكشف المجالات التعليمية</h2>
+<div class="categories">
+<div class="category" onclick="filterCourses('اللغات')"><div class="emoji">🌍</div><h3>اللغات</h3></div>
+<div class="category" onclick="filterCourses('الإدارة')"><div class="emoji">💼</div><h3>الإدارة</h3></div>
+<div class="category" onclick="filterCourses('الأعمال')"><div class="emoji">📊</div><h3>إدارة الأعمال</h3></div>
+<div class="category" onclick="filterCourses('الإنجليزية')"><div class="emoji">🔤</div><h3>الإنجليزية</h3></div>
+<div class="category" onclick="filterCourses('التطوير')"><div class="emoji">🚀</div><h3>التطوير الشخصي</h3></div>
+<div class="category" onclick="filterCourses('التقنية')"><div class="emoji">💻</div><h3>التقنية</h3></div>
 </div>
 </section>
 
-<section id="courses">
-<h2>الدورات التعليمية</h2>
-<p><span class="tag">جميع الدورات مجانية</span></p>
-<div class="grid" id="courseList">
-<div class="card course"><div class="icon">🖥️</div><h3>أساسيات الحاسوب</h3><p>تعرف على الحاسوب ومكوناته ومهارات استخدامه.</p><button onclick="alert('سيتم تفعيل التسجيل عند ربط نظام الحسابات')">عرض الدورة</button></div>
-<div class="card course"><div class="icon">🗣️</div><h3>اللغة الإنجليزية</h3><p>ابدأ تعلم الإنجليزية من المستوى الأساسي.</p><button onclick="alert('سيتم تفعيل التسجيل عند ربط نظام الحسابات')">عرض الدورة</button></div>
-<div class="card course"><div class="icon">✏️</div><h3>مبادئ التصميم</h3><p>تعلم الألوان والتنسيق وتصميم الصور.</p><button onclick="alert('سيتم تفعيل التسجيل عند ربط نظام الحسابات')">عرض الدورة</button></div>
+<section id="learning">
+<h2 class="section-title">الدورات التعليمية</h2>
+<div class="courses" id="courseList">
+
+<div class="course" data-category="اللغات الإنجليزية">
+<div class="course-top">🌐</div>
+<div class="course-content">
+<h3>أساسيات اللغة الإنجليزية</h3>
+<p>تعلم أساسيات اللغة ومهارات المحادثة والقراءة.</p>
+<div class="free">مجانية بالكامل</div>
+<button class="btn" onclick="details('أساسيات اللغة الإنجليزية')">ابدأ التعلم</button>
+</div>
+</div>
+
+<div class="course" data-category="الإدارة">
+<div class="course-top">📋</div>
+<div class="course-content">
+<h3>أساسيات الإدارة</h3>
+<p>مبادئ الإدارة والتنظيم والتخطيط واتخاذ القرار.</p>
+<div class="free">مجانية بالكامل</div>
+<button class="btn" onclick="details('أساسيات الإدارة')">ابدأ التعلم</button>
+</div>
+</div>
+
+<div class="course" data-category="الأعمال">
+<div class="course-top">📈</div>
+<div class="course-content">
+<h3>إدارة الأعمال</h3>
+<p>اكتشف عالم الأعمال والمشروعات وإدارة المؤسسات.</p>
+<div class="free">مجانية بالكامل</div>
+<button class="btn" onclick="details('إدارة الأعمال')">ابدأ التعلم</button>
+</div>
+</div>
+
+<div class="course" data-category="التطوير">
+<div class="course-top">🧠</div>
+<div class="course-content">
+<h3>التطوير الشخصي</h3>
+<p>مهارات التفكير والثقة بالنفس وتنظيم الوقت.</p>
+<div class="free">مجانية بالكامل</div>
+<button class="btn" onclick="details('التطوير الشخصي')">ابدأ التعلم</button>
+</div>
+</div>
+
+<div class="course" data-category="التقنية">
+<div class="course-top">💻</div>
+<div class="course-content">
+<h3>مقدمة في الحاسوب</h3>
+<p>تعرف على أساسيات الحاسوب والتقنيات الرقمية.</p>
+<div class="free">مجانية بالكامل</div>
+<button class="btn" onclick="details('مقدمة في الحاسوب')">ابدأ التعلم</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="career">
+<h2 class="section-title">المسار المهني</h2>
+<div class="info-grid">
+<div class="info"><h3>🎯 اكتشف مهاراتك</h3><p>تعرف على قدراتك ومهاراتك وطور مستواك.</p></div>
+<div class="info"><h3>📚 تعلم مهارات جديدة</h3><p>اكتسب المعرفة التي تساعدك في مستقبلك المهني.</p></div>
+<div class="info"><h3>🏆 طور مستقبلك</h3><p>اجعل التعلم طريقك نحو فرص أفضل.</p></div>
+</div>
+</section>
+
+<section id="account">
+<h2 class="section-title">حساب الطالب</h2>
+<div class="panel">
+<h3>مرحباً بك في حسابك التعليمي</h3>
+<p>من هنا ستتمكن من متابعة دوراتك ونسبة تقدمك واختباراتك وشهاداتك.</p>
+<button class="btn" onclick="openModal()">تسجيل الدخول أو إنشاء حساب</button>
+</div>
+<div class="info-grid">
+<div class="info"><h3>📖 دوراتي</h3><p>متابعة الدورات المسجل بها.</p></div>
+<div class="info"><h3>📊 تقدمي</h3><p>معرفة مستوى إنجازك التعليمي.</p></div>
+<div class="info"><h3>🏅 شهاداتي</h3><p>الوصول إلى شهادات إتمام الدورات.</p></div>
+<div class="info"><h3>📝 اختباراتي</h3><p>متابعة الاختبارات والتقييمات.</p></div>
+</div>
+</section>
+
+<section>
+<div class="panel">
+<h2>التعليم حق للجميع</h2>
+<p>رسالتنا نشر المعرفة وإتاحة فرص التعلم والتطوير لكل إنسان.</p>
+<strong>منصة الصعيدي التعليمية — المعرفة تصنع المستقبل.</strong>
 </div>
 </section>
 </main>
 
 <footer>
-<strong>منصة الصعيدي التعليمية</strong><br>
-التعليم حق للجميع — جميع الدورات مجانية
+<strong>منصة الصعيدي التعليمية</strong>
+<br>
+جميع الحقوق محفوظة © 2026
+<br>
+التعليم للجميع... مجاناً
 </footer>
 
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<span class="close" onclick="closeModal()">×</span>
+<h2>أهلاً بك في المنصة</h2>
+<p>تسجيل الدخول أو إنشاء حساب طالب</p>
+<input id="studentName" placeholder="الاسم الكامل">
+<input id="studentEmail" type="email" placeholder="البريد الإلكتروني">
+<input id="studentPassword" type="password" placeholder="كلمة المرور">
+<button class="btn" style="width:100%" onclick="register()">متابعة</button>
+<p id="message" style="font-size:13px;color:#078b85"></p>
+</div>
+</div>
+
 <script>
-function findCourse(){
-let q=document.getElementById('search').value.trim();
-document.querySelectorAll('.course').forEach(c=>{
-c.style.display=(!q||c.innerText.includes(q))?'block':'none';
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function openModal(){
+document.getElementById('loginModal').style.display='flex';
+}
+function closeModal(){
+document.getElementById('loginModal').style.display='none';
+}
+function details(name){
+alert('مرحباً بك في دورة: '+name+'\nسيتم إضافة الدروس والاختبارات ومحتوى الدورة في المرحلة التالية.');
+}
+function searchCourses(){
+let q=document.getElementById('searchInput').value.trim();
+let cards=document.querySelectorAll('.course');
+cards.forEach(card=>{
+card.style.display=card.innerText.includes(q)?'block':'none';
 });
+if(!q) cards.forEach(card=>card.style.display='block');
+}
+function filterCourses(category){
+let cards=document.querySelectorAll('.course');
+cards.forEach(card=>{
+card.style.display=card.dataset.category.includes(category)?'block':'none';
+});
+go('learning');
+}
+function register(){
+let name=document.getElementById('studentName').value.trim();
+let email=document.getElementById('studentEmail').value.trim();
+let password=document.getElementById('studentPassword').value;
+if(!name||!email||!password){
+document.getElementById('message').innerText='يرجى تعبئة جميع البيانات.';
+return;
+}
+document.getElementById('message').innerText=
+'تم استلام بياناتك التجريبية يا '+name+'، لكن التسجيل الحقيقي يحتاج إلى ربط المنصة بقاعدة بيانات.';
 }
 </script>
 </body>
